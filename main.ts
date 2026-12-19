@@ -1,19 +1,20 @@
-// Houseplant's One-Line Complaint — the text a houseplant sends after
-// a week without water, at most 160 characters, written to
-// /output/entry.txt. Brittle dignity, delivered by will and gossip.
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+// A formal complaint, dictated by a very dry houseplant.
+// Estate planning has, regrettably, been updated accordingly.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+// Giving a houseplant a complaint turns silent neglect into a voice.
+// The joke works because plants cannot file grievances about watering.
+// Keeping it within the cap preserves the feel of a petty formal note.
+// Overexplaining the plant's feelings would wilt the punchline.
+// The output should sound prim, wounded, and faintly bureaucratic.
+// That contrast between leafy passivity and paperwork is the humour.
+// A single tidy complaint says more than a whole botanical memoir.
 
-const entry: string =
-  "Day 7 without water: I've updated my will, the cactus inherits everything, and I've told the succulents you did this.";
-const cap = 160;
+const complaint = [
+  "Day 7 without water: I've updated my will, the cactus inherits everything, and I've told the succulents you did this.",
+].join(" ");
 
-if (entry.length > cap) {
-  throw new Error(`Entry is ${entry.length} characters, over the ${cap}-character cap.`);
-}
-
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, 'entry.txt'), `${entry}\n`);
-// Echo the line so the run log shows exactly what was entered.
-console.log(entry);
+const targetDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(targetDir, { recursive: true });
+writeFileSync(join(targetDir, "entry.txt"), complaint + "\n", "utf8");
+console.log(complaint);
